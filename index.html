@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 8 – Volumen | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva de Matemáticas - Lección 8: Volumen para Tercero Básico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg: #f0f8ff;
+            --blanco: #fff;
+            --sombra: 0 8px 32px rgba(36, 75, 90, .12)
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .pres {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(60px);
+            overflow-y: auto
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0)
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px)
+        }
+
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+            transition: all .3s
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12)
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(.95)
+        }
+
+        .nav-left {
+            left: 18px
+        }
+
+        .nav-right {
+            right: 18px
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%)
+        }
+
+        .nav-arrow:disabled:hover {
+            background: var(--azul);
+            transform: translateY(-50%)
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100;
+            border-radius: 0 3px 0 0
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .7;
+            z-index: 100
+        }
+
+        h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 14px;
+            text-align: center
+        }
+
+        h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--naranja);
+            margin-bottom: 10px
+        }
+
+        p,
+        .desc {
+            font-size: 1.1em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 700px
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--sombra);
+            max-width: 780px;
+            width: 100%
+        }
+
+        .hl-orange {
+            background: linear-gradient(135deg, var(--naranja), var(--rojo));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 560px;
+            box-shadow: 0 4px 20px rgba(219, 96, 21, .3)
+        }
+
+        .hl-blue {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 560px
+        }
+
+        .hl-green {
+            background: linear-gradient(135deg, #2d8659, #45b87f);
+            color: #fff;
+            padding: 16px 28px;
+            border-radius: 14px;
+            font-size: 1.2em;
+            font-weight: 700;
+            text-align: center;
+            margin: 14px auto;
+            max-width: 560px
+        }
+
+        .obj-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .obj-list li {
+            padding: 12px 18px;
+            margin: 8px 0;
+            background: var(--bg);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05em;
+            color: var(--azul);
+            transition: transform .2s
+        }
+
+        .obj-list li:hover {
+            transform: translateX(6px)
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #fff8e1, #fff3c4);
+            border: 3px solid var(--amarillo);
+            border-radius: 16px;
+            padding: 24px 32px;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 520px
+        }
+
+        .formula-box .formula {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--azul);
+            margin: 8px 0
+        }
+
+        .step-box {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 20px 28px;
+            margin: 14px auto;
+            max-width: 560px;
+            text-align: left
+        }
+
+        .step-box .step {
+            font-size: 1.1em;
+            color: #333;
+            margin: 8px 0;
+            line-height: 1.5
+        }
+
+        .step-box .step strong {
+            color: var(--naranja)
+        }
+
+        .step-box .result {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--azul);
+            text-align: center;
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--blanco);
+            border-radius: 10px;
+            border: 2px solid var(--amarillo)
+        }
+
+        .svg-fig {
+            display: flex;
+            justify-content: center;
+            margin: 16px auto
+        }
+
+        .qbox {
+            max-width: 650px;
+            width: 100%
+        }
+
+        .q-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px
+        }
+
+        .q-item.hidden {
+            display: none
+        }
+
+        .q-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            margin-bottom: 12px;
+            text-align: center
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .q-btn {
+            background: var(--blanco);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            font-family: inherit
+        }
+
+        .q-btn:hover:not(:disabled) {
+            border-color: var(--naranja);
+            background: #fff8f0
+        }
+
+        .q-btn.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+            font-weight: 600
+        }
+
+        .q-btn.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .q-fb {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .95em;
+            display: none;
+            text-align: center
+        }
+
+        .q-fb.show {
+            display: block
+        }
+
+        .q-fb.good {
+            background: #e6f9ee;
+            color: #1a6b3a;
+            border: 1px solid #b2e4c8
+        }
+
+        .q-fb.bad {
+            background: #fde8e8;
+            color: var(--rojo);
+            border: 1px solid #f5c2c2
+        }
+
+        .retry {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 24px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: .95em;
+            font-weight: 600;
+            font-family: inherit
+        }
+
+        .retry:hover {
+            background: var(--rojo)
+        }
+
+        .g-card {
+            background: var(--blanco);
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 8px 0;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .g-card:hover {
+            border-color: var(--amarillo);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08)
+        }
+
+        .g-expr {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 10px
+        }
+
+        .g-opts {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .g-opts button {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: .9em;
+            font-weight: 600;
+            transition: all .3s;
+            font-family: inherit
+        }
+
+        .g-opts button:hover:not(:disabled) {
+            border-color: var(--naranja)
+        }
+
+        .g-opts button.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659
+        }
+
+        .g-opts button.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .g-fb {
+            font-size: .9em;
+            margin-top: 6px;
+            min-height: 20px;
+            font-weight: 600
+        }
+
+        .meta-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left
+        }
+
+        .meta-list li {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            font-size: 1.05em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .meta-list li .ic {
+            font-size: 1.5em
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center
+        }
+
+        .anim-float {
+            animation: floaty 3s ease-in-out infinite
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .anim-pulse {
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.04)
+            }
+        }
+
+        @media(max-width:700px) {
+            .slide {
+                padding: 24px 50px
+            }
+
+            h1 {
+                font-size: 1.6em
+            }
+
+            h2 {
+                font-size: 1.3em
+            }
+
+            .nav-arrow {
+                width: 42px;
+                height: 42px;
+                font-size: 18px
+            }
+
+            .nav-left {
+                left: 6px
+            }
+
+            .nav-right {
+                right: 6px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres" id="pres">
+
+        <!-- 0: Portada -->
+        <div class="slide active">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <div class="badge">Matemática - Tercero Básico - Lección 8</div>
+                <h1 style="color:#fff;margin-top:10px">Volumen</h1>
+                <div class="svg-fig" style="margin:20px auto">
+                    <svg width="280" height="190" viewBox="-30 0 300 190">
+                        <!-- Cara frontal -->
+                        <polygon points="50,130 170,130 170,55 50,55" fill="#f7be00" fill-opacity=".35" stroke="#fff"
+                            stroke-width="2.5" />
+                        <!-- Cara lateral derecha -->
+                        <polygon points="170,130 210,105 210,30 170,55" fill="#db6015" fill-opacity=".3" stroke="#fff"
+                            stroke-width="2.5" />
+                        <!-- Cara superior -->
+                        <polygon points="50,55 90,30 210,30 170,55" fill="#f7be00" fill-opacity=".2" stroke="#fff"
+                            stroke-width="2.5" />
+                        <!-- Aristas ocultas -->
+                        <line x1="50" y1="130" x2="90" y2="105" stroke="rgba(255,255,255,.3)" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="90" y1="105" x2="210" y2="105" stroke="rgba(255,255,255,.3)" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="90" y1="105" x2="90" y2="30" stroke="rgba(255,255,255,.3)" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <!-- Medidas bien separadas -->
+                        <text x="110" y="152" fill="#fff" font-size="14" font-weight="700" text-anchor="middle">8
+                            cm</text>
+                        <text x="218" y="72" fill="#fff" font-size="14" font-weight="700">5 cm</text>
+                        <text x="30" y="97" fill="#fff" font-size="14" font-weight="700" text-anchor="end">4 cm</text>
+                    </svg>
+                </div>
+                <p style="color:rgba(255,255,255,.95);font-size:1.25em;margin-top:8px;font-weight:600">"¡Descubre cómo
+                    medir el espacio que te rodea y conviértete en un maestro de las tres dimensiones!"</p>
+            </div>
+        </div>
+
+        <!-- 1: Objetivos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🎯</span>
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul class="obj-list">
+                <li>✅ Comprender el concepto de <strong>volumen</strong>.</li>
+                <li>✅ Calcular volumen de <strong>paralelepípedos</strong>.</li>
+                <li>✅ Calcular volumen de <strong>prismas</strong>.</li>
+                <li>✅ Calcular volumen de <strong>pirámides</strong>.</li>
+                <li>✅ Utilizar correctamente <strong>unidades cúbicas</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- 2: Activación -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🧠</span>
+            <h2>Activación de Conocimientos Previos</h2>
+            <div class="card" style="text-align:left">
+                <h3>Reflexiona:</h3>
+                <ul class="obj-list" style="margin-top:10px">
+                    <li>🔹 ¿Qué diferencia hay entre <strong>área</strong> y <strong>volumen</strong>?</li>
+                    <li>🔹 ¿Qué significa medir en <strong>centímetros cúbicos</strong>?</li>
+                    <li>🔹 ¿Cómo se relaciona el volumen con la <strong>base</strong> y la <strong>altura</strong>?</li>
+                </ul>
+                <p style="text-align:center;margin-top:18px;color:var(--naranja);font-weight:600">¡Estas ideas serán tu
+                    base para esta lección!</p>
+            </div>
+        </div>
+
+        <!-- 3: ¿Qué es el volumen? -->
+        <div class="slide">
+            <span class="emoji-big">📦</span>
+            <h2>¿Qué es el Volumen?</h2>
+            <div class="card">
+                <p style="font-size:1.15em">El <strong>volumen</strong> es la cantidad de <strong>espacio</strong> que
+                    ocupa un sólido tridimensional.</p>
+                <div class="svg-fig" style="margin:20px auto">
+                    <svg width="260" height="130" viewBox="0 0 260 130">
+                        <g transform="translate(85, 60)">
+                            <!-- Cubo 1 -->
+                            <g transform="translate(0, 0)">
+                                <polygon points="0,-30 -22,-41 0,-52 22,-41" fill="#f7be00" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 -22,-41 -22,-9 0,2" fill="#993921" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 22,-41 22,-9 0,2" fill="#db6015" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                            </g>
+                            <!-- Cubo 2 -->
+                            <g transform="translate(22, 11)">
+                                <polygon points="0,-30 -22,-41 0,-52 22,-41" fill="#f7be00" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 -22,-41 -22,-9 0,2" fill="#993921" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 22,-41 22,-9 0,2" fill="#db6015" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                            </g>
+                            <!-- Cubo 3 -->
+                            <g transform="translate(44, 22)">
+                                <polygon points="0,-30 -22,-41 0,-52 22,-41" fill="#f7be00" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 -22,-41 -22,-9 0,2" fill="#993921" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 22,-41 22,-9 0,2" fill="#db6015" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                            </g>
+                            <!-- Cubo 4 -->
+                            <g transform="translate(66, 33)">
+                                <polygon points="0,-30 -22,-41 0,-52 22,-41" fill="#f7be00" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 -22,-41 -22,-9 0,2" fill="#993921" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                                <polygon points="0,-30 22,-41 22,-9 0,2" fill="#db6015" stroke="#244b5a"
+                                    stroke-width="1.5" />
+                            </g>
+                        </g>
+                        <!-- Etiqueta -->
+                        <text x="130" y="125" fill="#244b5a" font-size="13" font-weight="700" text-anchor="middle">4
+                            cubos unitarios = 4 cm³</text>
+                    </svg>
+                </div>
+                <div class="hl-blue" style="margin-top:14px">Se mide en <strong>unidades cúbicas</strong>:<br>cm³, m³,
+                    dm³</div>
+                <p style="margin-top:12px;color:#666;font-size:.95em">Imagina llenar un cuerpo con <strong>cubos
+                        pequeños</strong>. La cantidad de cubos que caben es el volumen.</p>
+            </div>
+        </div>
+
+        <!-- 4: Paralelepípedo - Título -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🧊</span>
+            <h2>Paralelepípedo (Prisma Rectangular)</h2>
+            <div class="card">
+                <div class="formula-box">
+                    <p style="color:var(--azul);font-weight:600;margin-bottom:4px">Fórmula:</p>
+                    <p class="formula">V = largo × ancho × altura</p>
+                    <p style="color:#666;font-size:.95em;margin-top:8px">Es equivalente a: <strong>V = Área de la base ×
+                            altura</strong></p>
+                </div>
+                <div class="svg-fig" style="margin:20px auto">
+                    <svg width="340" height="210" viewBox="-55 -5 355 215">
+                        <defs>
+                            <marker id="arrowO" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0,0 10,3.5 0,7" fill="#db6015" />
+                            </marker>
+                            <marker id="arrowO2" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                                <polygon points="10,0 0,3.5 10,7" fill="#db6015" />
+                            </marker>
+                        </defs>
+                        <!-- Cara frontal -->
+                        <polygon points="60,140 190,140 190,55 60,55" fill="#f7be00" fill-opacity=".3" stroke="#244b5a"
+                            stroke-width="2.5" />
+                        <!-- Cara lateral derecha -->
+                        <polygon points="190,140 235,112 235,27 190,55" fill="#db6015" fill-opacity=".25"
+                            stroke="#244b5a" stroke-width="2.5" />
+                        <!-- Cara superior -->
+                        <polygon points="60,55 105,27 235,27 190,55" fill="#f7be00" fill-opacity=".15" stroke="#244b5a"
+                            stroke-width="2.5" />
+                        <!-- Aristas ocultas -->
+                        <line x1="60" y1="140" x2="105" y2="112" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="105" y1="112" x2="235" y2="112" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="105" y1="112" x2="105" y2="27" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <!-- Flecha largo (debajo de la cara frontal) -->
+                        <line x1="60" y1="162" x2="190" y2="162" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowO2)" marker-end="url(#arrowO)" />
+                        <text x="125" y="180" fill="#244b5a" font-size="15" font-weight="700"
+                            text-anchor="middle">largo</text>
+                        <!-- Flecha ancho (a la derecha de la cara lateral) -->
+                        <line x1="196" y1="145" x2="240" y2="117" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowO2)" marker-end="url(#arrowO)" />
+                        <text x="248" y="138" fill="#244b5a" font-size="15" font-weight="700">ancho</text>
+                        <!-- Flecha altura (a la izquierda de la cara frontal) -->
+                        <line x1="42" y1="140" x2="42" y2="55" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowO2)" marker-end="url(#arrowO)" />
+                        <text x="10" y="102" fill="#244b5a" font-size="14" font-weight="700"
+                            text-anchor="middle">altura</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5: Ejemplo 1 - Paralelepípedo -->
+        <div class="slide">
+            <h2>Ejemplo 1 – Paralelepípedo</h2>
+            <div class="card">
+                <div class="svg-fig">
+                    <svg width="340" height="200" viewBox="-55 -5 355 210">
+                        <defs>
+                            <marker id="arrowE" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0,0 10,3.5 0,7" fill="#db6015" />
+                            </marker>
+                            <marker id="arrowE2" markerWidth="10" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                                <polygon points="10,0 0,3.5 10,7" fill="#db6015" />
+                            </marker>
+                        </defs>
+                        <!-- Cara frontal -->
+                        <polygon points="60,140 190,140 190,55 60,55" fill="#f7be00" fill-opacity=".3" stroke="#244b5a"
+                            stroke-width="2.5" />
+                        <!-- Cara lateral derecha -->
+                        <polygon points="190,140 235,112 235,27 190,55" fill="#db6015" fill-opacity=".25"
+                            stroke="#244b5a" stroke-width="2.5" />
+                        <!-- Cara superior -->
+                        <polygon points="60,55 105,27 235,27 190,55" fill="#f7be00" fill-opacity=".15" stroke="#244b5a"
+                            stroke-width="2.5" />
+                        <!-- Aristas ocultas -->
+                        <line x1="60" y1="140" x2="105" y2="112" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="105" y1="112" x2="235" y2="112" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <line x1="105" y1="112" x2="105" y2="27" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="6,4" />
+                        <!-- Medida largo (abajo) -->
+                        <line x1="60" y1="162" x2="190" y2="162" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowE2)" marker-end="url(#arrowE)" />
+                        <text x="125" y="182" fill="#db6015" font-size="15" font-weight="700" text-anchor="middle">8
+                            cm</text>
+                        <!-- Medida ancho (derecha) -->
+                        <line x1="196" y1="145" x2="240" y2="117" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowE2)" marker-end="url(#arrowE)" />
+                        <text x="248" y="138" fill="#db6015" font-size="15" font-weight="700">5 cm</text>
+                        <!-- Medida altura (izquierda) -->
+                        <line x1="42" y1="140" x2="42" y2="55" stroke="#db6015" stroke-width="2"
+                            marker-start="url(#arrowE2)" marker-end="url(#arrowE)" />
+                        <text x="10" y="102" fill="#db6015" font-size="14" font-weight="700" text-anchor="middle">4
+                            cm</text>
+                    </svg>
+                </div>
+                <div class="step-box">
+                    <p class="step"><strong>Largo</strong> = 8 cm &nbsp;|&nbsp; <strong>Ancho</strong> = 5 cm
+                        &nbsp;|&nbsp; <strong>Altura</strong> = 4 cm</p>
+                    <p class="step"><strong>Paso 1:</strong> Multiplicamos largo × ancho × altura</p>
+                    <p class="step"><strong>Paso 2:</strong> V = 8 × 5 × 4 = 40 × 4</p>
+                    <p class="result">V = 160 cm³</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6: Prismas - Fórmula -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🔺</span>
+            <h2>Prismas</h2>
+            <div class="card">
+                <p style="font-size:1.1em;margin-bottom:14px">Un prisma tiene dos <strong>bases iguales</strong> y sus
+                    <strong>caras laterales</strong> son rectángulos.<br>La base puede ser <strong>cualquier
+                        polígono</strong>.
+                </p>
+                <div class="formula-box">
+                    <p style="color:var(--azul);font-weight:600;margin-bottom:4px">Fórmula general:</p>
+                    <p class="formula">V = Área de la base × altura</p>
+                </div>
+                <div class="hl-blue" style="margin-top:16px">Primero calculamos el <strong>área de la
+                        base</strong>,<br>luego multiplicamos por la <strong>altura del prisma</strong>.</div>
+            </div>
+        </div>
+
+        <!-- 7: Ejemplo 2 - Prisma Triangular -->
+        <div class="slide">
+            <h2>Ejemplo 2 – Prisma Triangular</h2>
+            <div class="card">
+                <div class="svg-fig">
+                    <svg width="300" height="210" viewBox="-10 0 310 210">
+                        <!-- Cara inferior (rectángulo en perspectiva) -->
+                        <polygon points="50,170 150,170 210,135 110,135" fill="#f7be00" fill-opacity=".15"
+                            stroke="#244b5a" stroke-width="2" />
+                        <!-- Cara frontal (triángulo) -->
+                        <polygon points="50,170 150,170 100,105" fill="#f7be00" fill-opacity=".35" stroke="#244b5a"
+                            stroke-width="2.5" />
+                        <!-- Cara lateral derecha -->
+                        <polygon points="150,170 100,105 160,70 210,135" fill="#db6015" fill-opacity=".15"
+                            stroke="#244b5a" stroke-width="2" />
+                        <!-- Cara lateral izquierda -->
+                        <polygon points="50,170 100,105 160,70 110,135" fill="#db6015" fill-opacity=".22"
+                            stroke="#244b5a" stroke-width="2" />
+                        <!-- Cara trasera (triángulo) -->
+                        <polygon points="110,135 210,135 160,70" fill="#f7be00" fill-opacity=".1" stroke="#244b5a"
+                            stroke-width="2" />
+                        <!-- Altura del triángulo (línea punteada interna) -->
+                        <line x1="100" y1="170" x2="100" y2="105" stroke="#993921" stroke-width="2"
+                            stroke-dasharray="5,3" />
+                        <!-- Ángulo recto en la altura del triángulo -->
+                        <rect x="100" y="160" width="8" height="10" fill="none" stroke="#993921" stroke-width="1.5" />
+                        <!-- Medidas -->
+                        <text x="100" y="192" fill="#db6015" font-size="14" font-weight="700" text-anchor="middle">6
+                            cm</text>
+                        <text x="55" y="140" fill="#993921" font-size="13" font-weight="700" text-anchor="end">4
+                            cm</text>
+                        <!-- 10 cm en la línea de profundidad (abajo) -->
+                        <text x="195" y="162" fill="#244b5a" font-size="14" font-weight="700">10 cm</text>
+                    </svg>
+                </div>
+                <div class="step-box">
+                    <p class="step"><strong>Base del triángulo</strong> = 6 cm &nbsp;|&nbsp; <strong>Altura del
+                            triángulo</strong> = 4 cm</p>
+                    <p class="step"><strong>Altura del prisma</strong> = 10 cm</p>
+                    <p class="step"><strong>Paso 1:</strong> Área del triángulo = (6 × 4) ÷ 2 = <strong>12 cm²</strong>
+                    </p>
+                    <p class="step"><strong>Paso 2:</strong> V = 12 × 10</p>
+                    <p class="result">V = 120 cm³</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8: Pirámides - Fórmula -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🔻</span>
+            <h2>Pirámides</h2>
+            <div class="card">
+                <p style="font-size:1.1em;margin-bottom:14px">Una pirámide tiene una <strong>base</strong> y sus caras
+                    laterales son <strong>triángulos</strong> que se unen en un punto llamado <strong>vértice</strong> o
+                    <strong>ápice</strong>.
+                </p>
+                <div class="formula-box">
+                    <p style="color:var(--azul);font-weight:600;margin-bottom:4px">Fórmula:</p>
+                    <p class="formula">V = (Área de la base × altura) ÷ 3</p>
+                </div>
+                <div class="hl-orange" style="margin-top:16px">¿Por qué <strong>÷ 3</strong>?<br><span
+                        style="font-size:.85em;font-weight:400">Dentro de un prisma caben exactamente <strong>3
+                            pirámides</strong> del mismo tamaño.</span></div>
+                <p style="margin-top:12px;font-size:.95em;color:#666"><strong>¡Importante!</strong> La altura es la
+                    distancia <strong>perpendicular</strong> desde la base hasta el vértice. No es la arista inclinada.
+                </p>
+            </div>
+        </div>
+
+        <!-- 9: Ejemplo 3 - Pirámide -->
+        <div class="slide">
+            <h2>Ejemplo 3 – Pirámide de Base Cuadrada</h2>
+            <div class="card">
+                <div class="svg-fig">
+                    <svg width="240" height="200" viewBox="0 0 240 200">
+                        <!-- Base cuadrada en perspectiva -->
+                        <polygon points="120,30 45,140 120,170 195,140" fill="#f7be00" fill-opacity=".25"
+                            stroke="#244b5a" stroke-width="2.5" />
+                        <!-- Caras laterales -->
+                        <polygon points="120,30 45,140 120,170" fill="#db6015" fill-opacity=".2" stroke="#244b5a"
+                            stroke-width="2" />
+                        <polygon points="120,30 120,170 195,140" fill="#db6015" fill-opacity=".15" stroke="#244b5a"
+                            stroke-width="2" />
+                        <!-- Vértice (ápice) -->
+                        <circle cx="120" cy="30" r="4" fill="#993921" />
+                        <!-- Altura perpendicular -->
+                        <line x1="120" y1="30" x2="120" y2="145" stroke="#993921" stroke-width="2.5"
+                            stroke-dasharray="6,4" />
+                        <circle cx="120" cy="145" r="3" fill="#993921" fill-opacity=".5" />
+                        <!-- Ángulo recto en la esquina de la base -->
+                        <path d="M 55 144 L 65 140 L 55 136" fill="none" stroke="#244b5a" stroke-width="1.5" />
+                        <!-- Arista oculta -->
+                        <line x1="45" y1="140" x2="120" y2="110" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="4,3" />
+                        <line x1="120" y1="110" x2="195" y2="140" stroke="#244b5a" stroke-width="1.5"
+                            stroke-dasharray="4,3" />
+                        <line x1="120" y1="110" x2="120" y2="30" stroke="#244b5a" stroke-width="0" />
+                        <!-- Medidas -->
+                        <text x="80" y="192" fill="#db6015" font-size="14" font-weight="700">6 cm</text>
+                        <text x="130" y="95" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"
+                            font-size="14" font-weight="700">9 cm</text>
+                        <text x="130" y="95" fill="#993921" font-size="14" font-weight="700">9 cm</text>
+                    </svg>
+                </div>
+                <div class="step-box">
+                    <p class="step"><strong>Lado de la base</strong> = 6 cm &nbsp;|&nbsp; <strong>Altura</strong> = 9 cm
+                    </p>
+                    <p class="step"><strong>Paso 1:</strong> Área de la base = 6² = <strong>36 cm²</strong></p>
+                    <p class="step"><strong>Paso 2:</strong> V = (36 × 9) ÷ 3</p>
+                    <p class="result">V = 108 cm³</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10: Actividad de Comprensión -->
+        <div class="slide">
+            <div class="card" style="max-width:700px;width:100%">
+                <span class="emoji-big">🎯</span>
+                <h2>Actividad de Comprensión</h2>
+                <div class="qbox" id="quiz1">
+                    <div class="q-item" id="q1_0">
+                        <p class="q-text">1. ¿Cuál es la fórmula del volumen de un paralelepípedo?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="0" data-oi="0">V = largo × ancho × altura</button>
+                            <button class="q-btn" data-qi="0" data-oi="1">V = (base × altura) ÷ 2</button>
+                            <button class="q-btn" data-qi="0" data-oi="2">V = largo + ancho + altura</button>
+                        </div>
+                        <div class="q-fb" id="fb1_0"></div>
+                        <button class="retry" id="rt1_0">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q1_1">
+                        <p class="q-text">2. Un prisma triangular tiene base = 10 cm, altura del triángulo = 6 cm, y
+                            altura del prisma = 8 cm. ¿Cuál es su volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="1" data-oi="0">480 cm³</button>
+                            <button class="q-btn" data-qi="1" data-oi="1">240 cm³</button>
+                            <button class="q-btn" data-qi="1" data-oi="2">160 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb1_1"></div>
+                        <button class="retry" id="rt1_1">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q1_2">
+                        <p class="q-text">3. ¿Por qué en la pirámide dividimos entre 3?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="2" data-oi="0">Porque tiene 3 lados</button>
+                            <button class="q-btn" data-qi="2" data-oi="1">Porque caben 3 pirámides dentro de un
+                                prisma</button>
+                            <button class="q-btn" data-qi="2" data-oi="2">Porque siempre se divide entre 3</button>
+                        </div>
+                        <div class="q-fb" id="fb1_2"></div>
+                        <button class="retry" id="rt1_2">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11: Juego - Arquitecto 3D -->
+        <div class="slide" style="justify-content:flex-start;padding-top:24px">
+            <span class="emoji-big anim-float">🎮</span>
+            <h2>Arquitecto 3D – Clasifica el Sólido</h2>
+            <div class="card" style="max-width:720px;width:100%;overflow-y:auto">
+                <p style="margin-bottom:14px;color:#666">Selecciona la fórmula correcta para cada sólido.</p>
+                <div id="gameArea">
+                    <div class="g-card" id="g0">
+                        <div class="g-expr">📦 Caja de zapatos</div>
+                        <div class="g-opts"><button data-gi="0" data-ans="Paralelepípedo">Paralelepípedo</button><button
+                                data-gi="0" data-ans="Prisma">Prisma</button><button data-gi="0"
+                                data-ans="Pirámide">Pirámide</button></div>
+                        <div class="g-fb" id="gfb0"></div>
+                    </div>
+                    <div class="g-card" id="g1">
+                        <div class="g-expr">⛺ Carpa con base triangular</div>
+                        <div class="g-opts"><button data-gi="1" data-ans="Paralelepípedo">Paralelepípedo</button><button
+                                data-gi="1" data-ans="Prisma">Prisma</button><button data-gi="1"
+                                data-ans="Pirámide">Pirámide</button></div>
+                        <div class="g-fb" id="gfb1"></div>
+                    </div>
+                    <div class="g-card" id="g2">
+                        <div class="g-expr">🏛️ Pirámide de Tikal</div>
+                        <div class="g-opts"><button data-gi="2" data-ans="Paralelepípedo">Paralelepípedo</button><button
+                                data-gi="2" data-ans="Prisma">Prisma</button><button data-gi="2"
+                                data-ans="Pirámide">Pirámide</button></div>
+                        <div class="g-fb" id="gfb2"></div>
+                    </div>
+                    <div class="g-card" id="g3">
+                        <div class="g-expr">🧱 Bloque de construcción rectangular</div>
+                        <div class="g-opts"><button data-gi="3" data-ans="Paralelepípedo">Paralelepípedo</button><button
+                                data-gi="3" data-ans="Prisma">Prisma</button><button data-gi="3"
+                                data-ans="Pirámide">Pirámide</button></div>
+                        <div class="g-fb" id="gfb3"></div>
+                    </div>
+                    <div class="g-card" id="g4">
+                        <div class="g-expr">⛰️ Monumento con punta y base cuadrada</div>
+                        <div class="g-opts"><button data-gi="4" data-ans="Paralelepípedo">Paralelepípedo</button><button
+                                data-gi="4" data-ans="Prisma">Prisma</button><button data-gi="4"
+                                data-ans="Pirámide">Pirámide</button></div>
+                        <div class="g-fb" id="gfb4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" style="justify-content:flex-start;padding-top:24px">
+            <span class="emoji-big anim-float">💡</span>
+            <h2>Aplicación Práctica</h2>
+            <div class="card" style="overflow-y:auto">
+                <div class="step-box" style="background:var(--blanco);border:2px solid var(--amarillo)">
+                    <h3 style="text-align:center">Problema 1: Caja rectangular</h3>
+                    <p class="step">Una caja tiene: largo = 12 cm, ancho = 7 cm, altura = 5 cm.</p>
+                    <p class="step"><strong>¿Cuál es el volumen?</strong></p>
+                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                        <span>V =</span>
+                        <input type="number" id="ap1"
+                            style="width:100px;padding:8px;border:2px solid #ccc;border-radius:8px;font-size:1em;text-align:center"
+                            placeholder="?">
+                        <span>cm³</span>
+                        <button onclick="checkAp(1,420)"
+                            style="padding:8px 16px;background:var(--naranja);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">Verificar</button>
+                    </div>
+                    <div id="apfb1" style="margin-top:8px;font-weight:600"></div>
+                </div>
+                <div class="step-box" style="background:var(--blanco);border:2px solid var(--naranja);margin-top:12px">
+                    <h3 style="text-align:center">Problema 2: Tanque con base triangular</h3>
+                    <p class="step">Base del triángulo = 8 cm, altura del triángulo = 5 cm, largo del tanque = 15 cm.
+                    </p>
+                    <p class="step"><strong>¿Cuál es el volumen?</strong></p>
+                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                        <span>V =</span>
+                        <input type="number" id="ap2"
+                            style="width:100px;padding:8px;border:2px solid #ccc;border-radius:8px;font-size:1em;text-align:center"
+                            placeholder="?">
+                        <span>cm³</span>
+                        <button onclick="checkAp(2,300)"
+                            style="padding:8px 16px;background:var(--naranja);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">Verificar</button>
+                    </div>
+                    <div id="apfb2" style="margin-top:8px;font-weight:600"></div>
+                </div>
+                <div class="step-box" style="background:var(--blanco);border:2px solid var(--rojo);margin-top:12px">
+                    <h3 style="text-align:center">Problema 3: Monumento piramidal</h3>
+                    <p class="step">Base cuadrada: lado = 10 cm, altura = 12 cm.</p>
+                    <p class="step"><strong>¿Cuál es el volumen?</strong></p>
+                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                        <span>V =</span>
+                        <input type="number" id="ap3"
+                            style="width:100px;padding:8px;border:2px solid #ccc;border-radius:8px;font-size:1em;text-align:center"
+                            placeholder="?">
+                        <span>cm³</span>
+                        <button onclick="checkAp(3,400)"
+                            style="padding:8px 16px;background:var(--naranja);color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600">Verificar</button>
+                    </div>
+                    <div id="apfb3" style="margin-top:8px;font-weight:600"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13: Repaso Final -->
+        <div class="slide">
+            <div class="card" style="max-width:700px;width:100%">
+                <span class="emoji-big">📝</span>
+                <h2>Repaso Final</h2>
+                <div class="qbox" id="quiz2">
+                    <div class="q-item" id="q2_0">
+                        <p class="q-text">1. Un paralelepípedo tiene largo = 10 cm, ancho = 3 cm y altura = 6 cm.
+                            ¿Volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="0" data-oi="0">180 cm³</button>
+                            <button class="q-btn" data-qi="0" data-oi="1">19 cm³</button>
+                            <button class="q-btn" data-qi="0" data-oi="2">60 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb2_0"></div>
+                        <button class="retry" id="rt2_0">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q2_1">
+                        <p class="q-text">2. Un paralelepípedo mide 4 cm × 4 cm × 4 cm. ¿Volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="1" data-oi="0">48 cm³</button>
+                            <button class="q-btn" data-qi="1" data-oi="1">64 cm³</button>
+                            <button class="q-btn" data-qi="1" data-oi="2">16 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb2_1"></div>
+                        <button class="retry" id="rt2_1">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q2_2">
+                        <p class="q-text">3. Prisma triangular: base triáng. = 12 cm, h triáng. = 5 cm, h prisma = 9 cm.
+                            ¿Volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="2" data-oi="0">540 cm³</button>
+                            <button class="q-btn" data-qi="2" data-oi="1">270 cm³</button>
+                            <button class="q-btn" data-qi="2" data-oi="2">135 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb2_2"></div>
+                        <button class="retry" id="rt2_2">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q2_3">
+                        <p class="q-text">4. Prisma con base de 20 cm² y altura de 11 cm. ¿Volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="3" data-oi="0">220 cm³</button>
+                            <button class="q-btn" data-qi="3" data-oi="1">31 cm³</button>
+                            <button class="q-btn" data-qi="3" data-oi="2">200 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb2_3"></div>
+                        <button class="retry" id="rt2_3">🔄 Intentar de nuevo</button>
+                    </div>
+                    <div class="q-item hidden" id="q2_4">
+                        <p class="q-text">5. Pirámide con base cuadrada de lado 8 cm y altura = 6 cm. ¿Volumen?</p>
+                        <div class="q-opts">
+                            <button class="q-btn" data-qi="4" data-oi="0">384 cm³</button>
+                            <button class="q-btn" data-qi="4" data-oi="1">128 cm³</button>
+                            <button class="q-btn" data-qi="4" data-oi="2">192 cm³</button>
+                        </div>
+                        <div class="q-fb" id="fb2_4"></div>
+                        <button class="retry" id="rt2_4">🔄 Intentar de nuevo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14: Metacognición -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🪞</span>
+            <h2>Metacognición</h2>
+            <ul class="meta-list">
+                <li><span class="ic">🌟</span>¿Qué sólido me resulta más sencillo de calcular?</li>
+                <li><span class="ic">🤔</span>¿En qué paso debo tener más cuidado?</li>
+                <li><span class="ic">🧩</span>¿Qué significa realmente dividir entre 3 en la pirámide?</li>
+            </ul>
+            <div class="hl-blue" style="margin-top:24px;max-width:500px">Reflexionar sobre lo que aprendes<br>te hace
+                más fuerte cada día 💪</div>
+        </div>
+
+        <!-- 15: Cierre -->
+        <div class="slide">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:50px">
+                <span style="font-size:5em;display:block;margin-bottom:16px">⭐</span>
+                <h1 style="color:#fff">¡Felicidades!</h1>
+                <p style="color:rgba(255,255,255,.9);font-size:1.3em;margin-top:14px">¡Ahora puedes calcular el
+                    espacio<br>que ocupa cualquier sólido!</p>
+                <div style="margin-top:28px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+                    <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                        <strong>Paralelepípedo</strong><br>l × a × h
+                    </div>
+                    <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                        <strong>Prisma</strong><br>A<sub>base</sub> × h
+                    </div>
+                    <div style="background:rgba(255,255,255,.15);padding:14px 22px;border-radius:14px">
+                        <strong>Pirámide</strong><br>(A<sub>base</sub> × h) ÷ 3
+                    </div>
+                </div>
+                <div
+                    style="background:var(--naranja);color:#fff;padding:20px 40px;border-radius:16px;margin-top:40px;display:inline-block;box-shadow:0 8px 24px rgba(219,96,21,.4);border:3px solid var(--amarillo)">
+                    <p
+                        style="font-size:1.1em;font-weight:800;letter-spacing:2px;margin-bottom:4px;text-shadow:1px 1px 2px rgba(0,0,0,0.2)">
+                        COLEGIO ESCOLARIS
+                    </p>
+                    <p style="font-size:1.4em;font-weight:800;text-shadow:1px 1px 2px rgba(0,0,0,0.2)">
+                        ¡SIGUE ADELANTE!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /pres -->
+
+    <button class="nav-arrow nav-left" id="prevBtn" disabled>&#10094;</button>
+    <button class="nav-arrow nav-right" id="nextBtn">&#10095;</button>
+    <div class="progress-bar" id="progBar"></div>
+    <div class="slide-num" id="slideNum"></div>
+
+    <script>
+        (function () {
+            var slides = document.querySelectorAll('.slide'), total = slides.length, cur = 0;
+            var prevBtn = document.getElementById('prevBtn'), nextBtn = document.getElementById('nextBtn');
+            var progBar = document.getElementById('progBar'), slideNum = document.getElementById('slideNum');
+
+            function goTo(dir) {
+                slides[cur].classList.remove('active');
+                if (dir > 0) slides[cur].classList.add('exit-left');
+                setTimeout(function () { for (var i = 0; i < total; i++)slides[i].classList.remove('exit-left'); }, 500);
+                cur += dir;
+                slides[cur].classList.add('active');
+                prevBtn.disabled = (cur === 0);
+                nextBtn.disabled = (cur === total - 1);
+                progBar.style.width = ((cur / (total - 1)) * 100) + '%';
+                slideNum.textContent = (cur + 1) + ' / ' + total;
+            }
+            prevBtn.addEventListener('click', function () { if (cur > 0) goTo(-1); });
+            nextBtn.addEventListener('click', function () { if (cur < total - 1) goTo(1); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight' && cur < total - 1) goTo(1);
+                if (e.key === 'ArrowLeft' && cur > 0) goTo(-1);
+            });
+            progBar.style.width = '0%';
+            slideNum.textContent = '1 / ' + total;
+
+            // ===== QUIZ 1 (Comprensión) =====
+            var q1Answers = [0, 1, 1];
+            var q1FbOk = [
+                '¡Correcto! V = largo × ancho × altura es la fórmula del paralelepípedo.',
+                '¡Muy bien! A = (10×6)÷2 = 30 cm². Luego V = 30 × 8 = 240 cm³.',
+                '¡Excelente! Dentro de un prisma caben exactamente 3 pirámides iguales.'
+            ];
+            var q1FbNo = [
+                'Recuerda: el volumen del paralelepípedo se obtiene multiplicando largo × ancho × altura.',
+                'Calcula: Área triángulo = (10×6)÷2 = 30 cm². Volumen = 30 × 8 = 240 cm³.',
+                'La razón es geométrica: 3 pirámides iguales llenan un prisma del mismo tamaño.'
+            ];
+            var quiz1 = document.getElementById('quiz1');
+            quiz1.addEventListener('click', function (e) {
+                var btn = e.target; if (!btn.classList.contains('q-btn') || btn.disabled) return;
+                var qi = parseInt(btn.getAttribute('data-qi')), oi = parseInt(btn.getAttribute('data-oi'));
+                handleQuiz('q1', 'fb1', 'rt1', qi, oi, q1Answers, q1FbOk, q1FbNo);
+            });
+            for (var i = 0; i < 3; i++) {
+                (function (idx) {
+                    document.getElementById('rt1_' + idx).addEventListener('click', function () { resetQuestion('q1', 'fb1', 'rt1', idx); });
+                })(i);
+            }
+
+            // ===== QUIZ 2 (Repaso) =====
+            var q2Answers = [0, 1, 1, 0, 1];
+            var q2FbOk = [
+                '¡Correcto! 10 × 3 × 6 = 180 cm³.',
+                '¡Muy bien! 4 × 4 × 4 = 64 cm³.',
+                '¡Excelente! A = (12×5)÷2 = 30 cm². V = 30 × 9 = 270 cm³.',
+                '¡Correcto! V = 20 × 11 = 220 cm³.',
+                '¡Muy bien! A = 64 cm². V = (64×6)÷3 = 128 cm³.'
+            ];
+            var q2FbNo = [
+                'Multiplica: 10 × 3 × 6 = 180 cm³.',
+                'Recuerda: 4³ = 4 × 4 × 4 = 64 cm³.',
+                'Área triáng. = (12×5)÷2 = 30. Volumen = 30 × 9 = 270 cm³.',
+                'Multiplica el área de la base por la altura: 20 × 11 = 220 cm³.',
+                'Área = 8² = 64. V = (64×6)÷3 = 128 cm³.'
+            ];
+            var quiz2 = document.getElementById('quiz2');
+            quiz2.addEventListener('click', function (e) {
+                var btn = e.target; if (!btn.classList.contains('q-btn') || btn.disabled) return;
+                var qi = parseInt(btn.getAttribute('data-qi')), oi = parseInt(btn.getAttribute('data-oi'));
+                handleQuiz('q2', 'fb2', 'rt2', qi, oi, q2Answers, q2FbOk, q2FbNo);
+            });
+            for (var j = 0; j < 5; j++) {
+                (function (idx) {
+                    document.getElementById('rt2_' + idx).addEventListener('click', function () { resetQuestion('q2', 'fb2', 'rt2', idx); });
+                })(j);
+            }
+
+            function handleQuiz(prefix, fbPrefix, rtPrefix, qi, oi, answers, fbOk, fbNo) {
+                var item = document.getElementById(prefix + '_' + qi);
+                var btns = item.querySelectorAll('.q-btn');
+                var fb = document.getElementById(fbPrefix + '_' + qi);
+                var retry = document.getElementById(rtPrefix + '_' + qi);
+                var correct = answers[qi];
+                for (var b = 0; b < btns.length; b++) {
+                    btns[b].disabled = true;
+                    var boi = parseInt(btns[b].getAttribute('data-oi'));
+                    if (boi === correct) btns[b].classList.add('ok');
+                    if (boi === oi && oi !== correct) btns[b].classList.add('no');
+                }
+                if (oi === correct) {
+                    fb.className = 'q-fb show good'; fb.textContent = '✅ ' + fbOk[qi];
+                    var nextQ = document.getElementById(prefix + '_' + (qi + 1));
+                    if (nextQ) setTimeout(function () { nextQ.classList.remove('hidden'); }, 1200);
+                } else {
+                    fb.className = 'q-fb show bad'; fb.textContent = '❌ ' + fbNo[qi];
+                    retry.style.display = 'block';
+                }
+            }
+            function resetQuestion(prefix, fbPrefix, rtPrefix, qi) {
+                var item = document.getElementById(prefix + '_' + qi);
+                var btns = item.querySelectorAll('.q-btn');
+                for (var b = 0; b < btns.length; b++) { btns[b].disabled = false; btns[b].classList.remove('ok', 'no'); }
+                document.getElementById(fbPrefix + '_' + qi).className = 'q-fb';
+                document.getElementById(fbPrefix + '_' + qi).textContent = '';
+                document.getElementById(rtPrefix + '_' + qi).style.display = 'none';
+            }
+
+            // ===== APLICACIÓN PRÁCTICA =====
+            window.checkAp = function (id, correctVal) {
+                var input = document.getElementById('ap' + id);
+                var fb = document.getElementById('apfb' + id);
+                var val = parseInt(input.value);
+                if (isNaN(val)) {
+                    fb.style.color = '#db6015';
+                    fb.textContent = '⚠️ Por favor, ingresa un número.';
+                    return;
+                }
+                if (val === correctVal) {
+                    fb.style.color = '#2d8659';
+                    fb.textContent = '✅ ¡Correcto! El volumen es ' + correctVal + ' cm³.';
+                    input.style.borderColor = '#2d8659';
+                    input.style.backgroundColor = '#e6f9ee';
+                    input.disabled = true;
+                    var nextBtn = input.nextElementSibling;
+                    if (nextBtn && nextBtn.tagName === 'BUTTON') {
+                        nextBtn.disabled = true;
+                        nextBtn.style.opacity = '0.5';
+                        nextBtn.style.cursor = 'default';
+                    }
+                } else {
+                    fb.style.color = '#993921';
+                    fb.textContent = '❌ Incorrecto. Revisa tu cálculo e intenta de nuevo.';
+                    input.style.borderColor = '#993921';
+                    input.style.backgroundColor = '#fde8e8';
+                }
+            };
+
+            // ===== GAME (Arquitecto 3D) =====
+            var gameCorrect = ['Paralelepípedo', 'Prisma', 'Pirámide', 'Paralelepípedo', 'Pirámide'];
+            var gameReason = [
+                'La caja de zapatos es un prisma rectangular → Paralelepípedo',
+                'La carpa tiene base triangular → Prisma triangular',
+                'Las pirámides de Tikal tienen punta y base → Pirámide',
+                'Un bloque rectangular → Paralelepípedo',
+                'Un monumento con punta y base cuadrada → Pirámide'
+            ];
+            var gameArea = document.getElementById('gameArea');
+            gameArea.addEventListener('click', function (e) {
+                var btn = e.target; if (btn.tagName !== 'BUTTON' || btn.disabled) return;
+                var gi = parseInt(btn.getAttribute('data-gi')), choice = btn.getAttribute('data-ans');
+                if (isNaN(gi) || !choice) return;
+                var card = document.getElementById('g' + gi), allBtns = card.querySelectorAll('.g-opts button');
+                var fb = document.getElementById('gfb' + gi), correct = gameCorrect[gi];
+                if (choice === correct) {
+                    for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = true; if (allBtns[b].getAttribute('data-ans') === correct) allBtns[b].classList.add('ok'); }
+                    fb.style.color = '#2d8659'; fb.textContent = '✅ ¡Correcto! ' + gameReason[gi];
+                } else {
+                    for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = true; if (allBtns[b].getAttribute('data-ans') === correct) allBtns[b].classList.add('ok'); if (allBtns[b] === btn) allBtns[b].classList.add('no'); }
+                    fb.style.color = '#993921'; fb.textContent = '❌ Incorrecto. ' + gameReason[gi];
+                    setTimeout(function () { for (var b = 0; b < allBtns.length; b++) { allBtns[b].disabled = false; allBtns[b].classList.remove('ok', 'no'); } fb.textContent = ''; }, 2500);
+                }
+            });
+        })();
+    </script>
+</body>
+
+</html>
